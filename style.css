@@ -24,7 +24,7 @@ nav,footer,.tools,form,.project strong {justify-content:space-between}
 nav {min-height:80px}
 nav a {text-decoration:none;color:inherit}
 .menu {gap:32px;font-weight:600;font-size:15px}
-.menu a:hover {text-decoration:underline}
+
 .brand {font-size:24px;letter-spacing:-1px;gap:7px}
 #theme {display:grid;place-items:center;border:0;background:transparent}
 #theme:hover {background:var(--tint)}
@@ -78,7 +78,7 @@ form {padding:10px 20px}
 }
 #filters button::after,.views button::after {
   content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;
-  background:var(--accent);transform:scaleX(0);transition:transform .18s ease
+  background:var(--accent);transform:scaleX(0);transition:none
 }
 #filters button[aria-pressed=true],.views button[aria-pressed=true] {color:var(--accent);font-weight:700}
 #filters button[aria-pressed=true]::after,.views button[aria-pressed=true]::after {transform:scaleX(1)}
@@ -239,9 +239,6 @@ details[open] .chevron {transform:rotate(90deg)}
   #bio .links {animation-delay:210ms}
   #portrait:has(img) {animation:photo-in .62s cubic-bezier(.18,.8,.3,1) backwards}
   .skill.arrived progress {animation:fill-bar .68s .08s ease-out backwards}
-  dialog[open] {animation:enter .25s ease-out}
-  dialog[open]::backdrop {animation:fade-in .22s ease-out}
-  details[open] .description {animation:enter .22s ease-out}
   .symbol {transition:transform .2s ease-out}
   .tile {transition:transform .22s ease-out, border-color .22s}
 }
@@ -252,4 +249,64 @@ details[open] .chevron {transform:rotate(90deg)}
 }
 @media (prefers-reduced-motion:reduce) {
   #filters button::after,.views button::after {transition:none}
+}
+
+@keyframes tab-slide {
+  from {transform:translateX(var(--dx,0px)) scaleX(var(--ratio,1))}
+  to {transform:translateX(0) scaleX(1)}
+}
+@keyframes show-project {
+  from {opacity:0;transform:translateY(24px) scale(.94)}
+  to {opacity:1;transform:none}
+}
+@keyframes print-icon {
+  45% {transform:translateY(-3px)}
+  75% {transform:translateY(2px)}
+}
+@keyframes hide-shade {to {opacity:0}}
+.menu a, .lookup, #filters, .views {position:relative}
+.links a, footer a {display:inline-block}
+summary {width:fit-content}
+details .description {display:flow-root;overflow:hidden}
+details.folding .chevron {transform:rotate(0)}
+.gallery {overflow:hidden}
+.menu a::after, .lookup::after {
+  content:'';position:absolute;inset:auto 0 -3px;height:2px;background:var(--accent);
+  transform-origin:left;transform:scaleX(0)
+}
+.lookup::after {bottom:-1px}
+.menu a:is(:hover,:focus-visible,:active)::after,.lookup:focus-within::after {transform:scaleX(1)}
+.lookup:focus-within {color:var(--accent)}
+#search:focus-visible {outline:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  button,summary,a {transition:color .2s, background-color .2s, box-shadow .2s, translate .2s}
+  .menu a::after,.lookup::after {transition:transform .27s ease-out}
+  .lookup svg,#theme svg,form button,.project img,#print svg {
+    transition:transform .32s cubic-bezier(.2,.8,.3,1),background-color .2s
+  }
+  .lookup:focus-within svg {transform:scale(1.14) rotate(-12deg)}
+  #filters button[aria-pressed=true]::after,.views button[aria-pressed=true]::after {
+    transform-origin:left;animation:tab-slide .34s cubic-bezier(.22,.82,.28,1)
+  }
+  button:active,summary:active,a:active {translate:0 2px}
+  #theme:active svg {transform:rotate(60deg)}
+  .project:active .expand {transform:rotate(90deg)}
+  dialog[open] {animation:show-project .32s cubic-bezier(.18,.8,.2,1)}
+  dialog[open]::backdrop {animation:fade-in .24s ease-out}
+  dialog.closing::backdrop {animation:hide-shade .18s ease-in forwards}
+  dialog[open] #preview > b, dialog[open] #preview > .description {animation:enter .32s .1s backwards}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #print:hover {translate:0 -2px;box-shadow:0 5px 12px #16372e26}
+  #print:hover svg {animation:print-icon .44s ease-out}
+  #theme:hover svg {transform:rotate(-25deg) scale(1.1)}
+  form button:hover {transform:rotate(90deg);background:var(--tint)}
+  .menu a:hover,.brand:hover {translate:0 -2px}
+  .project:hover img {transform:scale(1.025)}
+  .project:hover .expand {transform:rotate(90deg) scale(1.2)}
+  summary:hover {translate:3px 0}
+  .views button:hover,#filters button:hover {translate:0 -2px}
+}
+@media print {
+  details .description {height:auto!important;opacity:1!important;overflow:visible}
 }

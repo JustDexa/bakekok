@@ -121,6 +121,80 @@ function description(r) {
   if (list.childElementCount) box.append(list);
   return box;
 }
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function motion(node, frames, duration = 260, options = {}) {
+  if (reduced.matches || !node.animate) return null;
+  return node.animate(frames, {duration, easing:'cubic-bezier(.2,.75,.25,1)', ...options});
+}
+
+// Gerakan singkat juga terlihat setelah ketukan cepat atau aktivasi lewat keyboard.
+document.addEventListener('click', event => {
+  const target = event.target.closest('button, a, summary');
+  if (!target || reduced.matches) return;
+  const small = target.matches('.project, summary') ? .985 : .94;
+  motion(target, [{scale: String(small)}, {scale:'1.025',offset:.62}, {scale:'1'}], 290);
+}, true);
+
+function selectOption(group, selected) {
+  const old = group.querySelector('[aria-pressed=true]');
+  if (old === selected) return;
+  const from = old?.offsetLeft;
+  const width = old?.offsetWidth;
+  for (const b of group.children) b.setAttribute('aria-pressed', b === selected);
+  if (!old || !width || !selected.offsetWidth) return;
+  selected.style.setProperty('--dx', (from - selected.offsetLeft) + 'px');
+  selected.style.setProperty('--ratio', width / selected.offsetWidth);
+}
+
+// Simpan tinggi yang sedang tampil agar arah bisa dibalik di tengah animasi.
+function disclosure(detail, summary) {
+  const content = detail.querySelector('.description');
+  let running;
+  summary.onclick = event => {
+    if (reduced.matches || !content.animate) return;
+    event.preventDefault();
+    const expand = !detail.open || detail.classList.contains('folding');
+    const start = detail.open ? content.getBoundingClientRect().height : 0;
+    running?.cancel();
+    detail.open = true;
+    detail.classList.toggle('folding', !expand);
+    const end = expand ? content.scrollHeight : 0;
+    running = motion(content, [
+      {height:start+'px',opacity:expand ? .25 : 1},
+      {height:end+'px',opacity:expand ? 1 : 0}
+    ], expand ? 340 : 230);
+    running.onfinish = () => {
+      detail.open = expand;
+      detail.classList.remove('folding');
+      running = null;
+    };
+  };
+}
+
+const modal = document.querySelector('dialog');
+function dismiss(event) {
+  event.preventDefault();
+  if (!modal.open || modal.classList.contains('closing')) return;
+  const exit = motion(modal, [
+    {opacity:1,transform:'none'},
+    {opacity:0,transform:'translateY(16px) scale(.96)'}
+  ], 180, {easing:'ease-in'});
+  if (!exit) return modal.close();
+  modal.classList.add('closing');
+  exit.onfinish = exit.oncancel = () => {
+    modal.close();
+    modal.classList.remove('closing');
+  };
+}
+modal.addEventListener('cancel', dismiss);
+modal.querySelector('form').addEventListener('submit', dismiss);
+modal.addEventListener('click', event => {
+  if (event.target !== modal) return;
+  const rect = modal.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) dismiss(event);
+});
+
 function gallery(r) {
   if (!r.galeri?.length) return image(r.gambar, r.judul);
   const box = el('div', null, 'gallery');
@@ -129,18 +203,24 @@ function gallery(r) {
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Pilih tampilan proyek');
   const info = el('small', r.catatan_galeri);
+  let current = -1;
   function choose(i) {
+    if (i === current) return;
     const view = r.galeri[i];
-    if (photo.isConnected && photo.getAttribute('src') !== view.src) {
+    const direction = Math.sign(i - current);
+    if (current >= 0) {
       photo.onload = () => {
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate) {
-          photo.animate([{opacity:0.35}, {opacity:1}], {duration:220, easing:'ease-out'});
-        }
+        if (current !== i || !photo.isConnected) return;
+        motion(photo, [
+          {opacity:.35, transform:'translateX(' + (direction * 32) + 'px)'},
+          {opacity:1, transform:'none'}
+        ], 340);
       };
     }
+    current = i;
     photo.src = view.src;
     photo.alt = r.nama_pendek + ' — ' + view.label;
-    [...controls.children].forEach((btn, j) => btn.setAttribute('aria-pressed', i === j));
+    selectOption(controls, controls.children[i]);
   }
   r.galeri.forEach((view, i) => {
     const btn = el('button', view.label);
@@ -180,6 +260,7 @@ function historyList(rows) {
       const summary = el('summary','Lihat rincian');
       summary.prepend(symbol('chevron'));
       detail.append(summary,description(r));
+      disclosure(detail,summary);
       info.append(detail);
     }
     item.append(r.gambar ? image(r.gambar,'') : icon(r.ikon || (r.kategori === 'Pendidikan' ? 'school' : 'event')),
@@ -187,22 +268,35 @@ function historyList(rows) {
     $('riwayat').append(item);
     return {item, category:r.kategori, text:[r.judul,r.instansi,label,period(r),r.teknologi,...r.deskripsi].join(' ').toLowerCase()};
   });
-  function filter() {
+  function filter(animate = false) {
     const q = $('search').value.toLowerCase().trim();
     let count = 0;
     for (const row of items) {
       row.item.hidden = (active !== 'Semua' && active !== row.category) || !row.text.includes(q);
       if (!row.item.hidden) count++;
     }
-    for (const b of $('filters').children) b.setAttribute('aria-pressed', b.textContent === active);
+    const group = $('filters');
+    selectOption(group, [...group.children].find(b => b.textContent === active));
+    if (animate) {
+      motion($('count'), [{opacity:.3}, {opacity:1}]);
+      const visible = items.filter(row => !row.item.hidden).slice(0,5);
+      visible.forEach(({item}, i) => {
+        item.getAnimations?.().filter(a => a.id === 'filter-row').forEach(a => a.cancel());
+        motion(item, [{opacity:.25, translate:'0 10px'}, {opacity:1, translate:'0 0'}],
+          290, {id:'filter-row', delay:40*i, fill:'backwards'});
+      });
+    }
     $('count').textContent = count ? count + ' dari ' + rows.length + ' riwayat' : 'Tidak ada hasil. Coba kata lain atau pilih Semua.';
   }
   for (const type of ['Semua','Pendidikan','Pengalaman','Proyek']) {
     const b = el('button', type);
-    b.onclick = () => { active = type; filter(); };
+    b.onclick = () => { if (type !== active) { active = type; filter(true); } };
     $('filters').append(b);
   }
-  $('search').oninput = filter;
+  $('search').oninput = () => {
+    filter();
+    motion($('count'), [{opacity:.4}, {opacity:1}], 170);
+  };
   filter();
 }
 function skills(data) {
