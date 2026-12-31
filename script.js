@@ -50,7 +50,7 @@ function level(score) {
   return ['Dasar', 'basic'];
 }
 function period(r, now = new Date().getFullYear()) {
-  if (!r.tahun_mulai) return 'Tahun belum dicantumkan';
+  if (!r.tahun_mulai) return '';
   const end = r.tahun_selesai || now;
   const years = end - r.tahun_mulai;
   if (r.tahun_selesai && !years) return String(end);
@@ -329,6 +329,53 @@ function revealSections() {
   });
   document.querySelectorAll('section h2, .tile, .entry, .skill').forEach(node => observer.observe(node));
 }
+function trackSections() {
+  const header = document.querySelector('header');
+  const links = [...header.querySelectorAll('.menu a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current = -1;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    const line = header.offsetHeight + Math.min(100, innerHeight * .15);
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= line) index = i;
+    });
+    // Bagian terakhir bisa lebih pendek daripada area layar.
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      index = links.length - 1;
+    }
+    if (current !== index) {
+      links[current]?.removeAttribute('aria-current');
+      links[index].setAttribute('aria-current','location');
+      current = index;
+    }
+    header.classList.toggle('scrolled', scrollY > 4);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function measure() {
+    document.documentElement.style.setProperty('--nav-height', header.offsetHeight + 'px');
+    schedule();
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', measure);
+  window.addEventListener('pageshow', measure);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    sections.forEach(section => observer.observe(section));
+  }
+  measure();
+  if (links.some(link => link.hash === location.hash)) {
+    document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
+  }
+}
+
 function render(data) {
   profile(data.profil);
   data.riwayat.filter(r=>r.gambar).forEach(project);
@@ -341,6 +388,7 @@ function render(data) {
     row.append(icon(s.ikon),body,el('small',s.tahun,'date'));
     $('sertifikasi').append(row);
   }
+  trackSections();
   revealSections();
 }
 let closed = [];

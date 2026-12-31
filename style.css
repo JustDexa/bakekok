@@ -18,7 +18,15 @@ button,input {font:inherit;color:inherit;background:var(--paper);border:1px soli
 button,summary {cursor:pointer;font-weight:600}
 button:hover,input:focus {border-color:var(--accent)}
 :focus-visible {outline:3px solid var(--accent);outline-offset:4px}
-header {border-bottom:1px solid var(--line)}
+header {border-bottom:1px solid var(--line);background:var(--bg)}
+@media screen {
+  html {scroll-padding-top:var(--nav-height,81px)}
+  header {position:sticky;top:0;z-index:10}
+  header.scrolled {box-shadow:0 4px 15px #0b38200d}
+  .menu a {padding:7px 0;color:var(--sub)}
+  .menu a[aria-current] {color:var(--accent)}
+  .menu a[aria-current]::after {transform:scaleX(1);height:3px;border-radius:2px}
+}
 nav,.menu,.actions,.brand,#print,.tools,#filters,footer,form,.links,.project strong {display:flex;align-items:center;gap:12px}
 nav,footer,.tools,form,.project strong {justify-content:space-between}
 nav {min-height:80px}
@@ -93,6 +101,7 @@ form {padding:10px 20px}
 .entry img {width:60px;align-self:start;object-fit:contain;border-radius:10px}
 .entry .icon,.icon {width:46px;height:46px;padding:6px;background:#fff;border:1px solid #dce6df;border-radius:12px}
 .date {margin-top:4px}
+.date:empty {display:none}
 summary {font-size:14px;color:var(--accent);margin-top:8px}
 .description {color:var(--sub);font-size:15px}
 .tech {margin-top:8px;font-weight:600}
@@ -120,8 +129,9 @@ footer {border-top:1px solid var(--line);padding:28px 0}
   .tools {align-items:stretch}
 }
 @media(max-width:760px) {
-  nav {flex-wrap:wrap;padding:12px 0}
-  .menu {order:3;width:100%;justify-content:space-between;font-size:13px;gap:4px}
+  nav {flex-wrap:wrap;gap:4px 10px;padding:7px 0 10px}
+  .menu {order:3;width:100%;justify-content:space-between;font-size:clamp(12px,3.35vw,14px);gap:3px}
+  html {scroll-padding-top:var(--nav-height,98px)}
   #profil,.grid,#keahlian {display:block}
   #profil {display:flex;flex-direction:column-reverse;gap:36px}
   #portrait {width:min(60%,245px);margin-top:4px}
