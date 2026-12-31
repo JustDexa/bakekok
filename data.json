@@ -1,0 +1,338 @@
+{
+  "profil": {
+    "nama": "Hasna Fata Hamidah",
+    "nim": "K3524011",
+    "tagline": "Creative Media & UI/UX",
+    "email": "hasnafata25@student.uns.ac.id",
+    "tentang": "Mahasiswa Pendidikan Teknik Informatika dan Komputer yang memiliki minat pada pengembangan aplikasi dan teknologi. Saya senang mempelajari hal-hal baru serta mengembangkan kemampuan melalui proyek dan tugas perkuliahan. Saya merupakan pribadi yang bertanggung jawab, mudah beradaptasi, dan memiliki keinginan untuk terus belajar guna meningkatkan kemampuan yang saya miliki.",
+    "lokasi": "Surakarta, Indonesia",
+    "github": "Hasnafata",
+    "foto": "assets/hasna.jpeg"
+  },
+  "riwayat": [
+    {
+      "kategori": "Pendidikan",
+      "judul": "S1 Pendidikan Teknik Informatika dan Komputer",
+      "instansi": "Universitas Sebelas Maret, Surakarta",
+      "tahun_mulai": 2024,
+      "tahun_selesai": null,
+      "deskripsi": [
+        "Mulai Agustus 2024."
+      ],
+      "ikon": "logo-uns"
+    },
+    {
+      "kategori": "Pendidikan",
+      "judul": "Jurusan IPA",
+      "instansi": "SMA Negeri 1 Klaten",
+      "tahun_mulai": 2021,
+      "tahun_selesai": 2024,
+      "deskripsi": []
+    },
+    {
+      "kategori": "Proyek",
+      "judul": "NyamNow – Aplikasi Pemasaran Kuliner UMKM (Proyek Kelompok)",
+      "instansi": "Proyek kelompok",
+      "tahun_mulai": null,
+      "tahun_selesai": null,
+      "deskripsi": [
+        "Melakukan riset kebutuhan pengguna dan mengidentifikasi permasalahan dalam promosi produk UMKM kuliner.",
+        "Mendesain user flow, wireframe, dan antarmuka aplikasi yang berfokus pada kemudahan penggunaan.",
+        "Membuat prototipe aplikasi menggunakan Figma untuk memvisualisasikan pengalaman pengguna.",
+        "Berkolaborasi dengan anggota tim dalam menyusun konsep dan pengembangan solusi digital bagi pelaku UMKM."
+      ],
+      "peran": "UI/UX Designer",
+      "teknologi": "Figma, Canva",
+      "nama_pendek": "NyamNow",
+      "gambar": "assets/nyamnow-buyer.jpg",
+      "galeri": [
+        {
+          "label": "Dashboard buyer",
+          "src": "assets/nyamnow-buyer.jpg"
+        },
+        {
+          "label": "Daftar menu",
+          "src": "assets/nyamnow-menu.jpg"
+        },
+        {
+          "label": "Detail toko",
+          "src": "assets/nyamnow-toko.jpg"
+        }
+      ],
+      "catatan_galeri": "Pratinjau dengan data demo",
+      "url": "https://nyamnow.vercel.app/dashboard/buyer",
+      "label_url": "Buka NyamNow"
+    },
+    {
+      "kategori": "Proyek",
+      "judul": "Sistem Alumni Universitas (Proyek Kelompok)",
+      "instansi": "Proyek kelompok",
+      "tahun_mulai": null,
+      "tahun_selesai": null,
+      "deskripsi": [
+        "Berkolaborasi dalam pengembangan sistem informasi alumni berbasis web.",
+        "Berpartisipasi dalam perancangan database, pengembangan fitur, dan pengujian sistem bersama tim.",
+        "Mengimplementasikan fitur pengelolaan data alumni menggunakan konsep CRUD.",
+        "Berkontribusi dalam proses diskusi, pemecahan masalah, dan penyempurnaan fitur aplikasi."
+      ],
+      "peran": "Anggota tim",
+      "teknologi": "PHP Native, MySQL, HTML, Tailwind CSS",
+      "nama_pendek": "Sistem Alumni UNS",
+      "gambar": "assets/alumni-native.jpg",
+      "url": "https://github.com/Hasnafata/PortalAlumni",
+      "label_url": "Lihat di GitHub"
+    },
+    {
+      "kategori": "Proyek",
+      "judul": "Website Pendidikan HAFSA Boarding School (Proyek Kelompok)",
+      "instansi": "Proyek kelompok",
+      "tahun_mulai": null,
+      "tahun_selesai": null,
+      "deskripsi": [
+        "Berkolaborasi dalam pengembangan website profil sekolah sebagai media informasi digital.",
+        "Berpartisipasi dalam perancangan dan implementasi fitur website bersama anggota tim.",
+        "Membantu proses pengujian dan penyempurnaan tampilan serta fungsionalitas website.",
+        "Berkontribusi dalam diskusi pengembangan dan evaluasi hasil proyek."
+      ],
+      "peran": "Anggota tim",
+      "teknologi": "HTML, CSS, JavaScript, PHP, MySQL",
+      "nama_pendek": "HAFSA Boarding School",
+      "gambar": "assets/hafsa.jpg"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Malam Bina Iman dan Taqwa SMAN 1 Klaten",
+      "instansi": "SMAN 1 Klaten",
+      "tahun_mulai": 2022,
+      "tahun_selesai": 2022,
+      "deskripsi": [
+        "Membantu ketua dalam mengoordinasikan jalannya kegiatan dan kepanitiaan.",
+        "Memastikan setiap divisi menjalankan tugas sesuai dengan rencana acara.",
+        "Membantu menyelesaikan kendala yang muncul selama persiapan maupun pelaksanaan kegiatan."
+      ],
+      "peran": "Wakil Ketua",
+      "jenis": "Kepanitiaan"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Latihan Dasar Kepemimpinan PMR SMAN 1 Klaten",
+      "instansi": "SMAN 1 Klaten",
+      "tahun_mulai": 2023,
+      "tahun_selesai": 2023,
+      "deskripsi": [
+        "Menyiapkan dan menata dekorasi sesuai konsep acara.",
+        "Mendokumentasikan kegiatan dalam bentuk foto dan video.",
+        "Membantu mengelola hasil dokumentasi untuk laporan dan publikasi kegiatan."
+      ],
+      "peran": "Divisi DEKDOK (Dekorasi dan Dokumentasi)",
+      "jenis": "Kepanitiaan"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Prom Night SMAN 1 Klaten",
+      "instansi": "SMAN 1 Klaten",
+      "tahun_mulai": 2024,
+      "tahun_selesai": 2024,
+      "deskripsi": [
+        "Merancang dekorasi untuk mendukung suasana acara.",
+        "Mendokumentasikan rangkaian kegiatan selama acara berlangsung.",
+        "Bekerja sama dengan panitia lain untuk memastikan acara berjalan lancar."
+      ],
+      "peran": "Divisi DEKDOK (Dekorasi dan Dokumentasi)",
+      "jenis": "Kepanitiaan"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Ngopi Bareng Gen Z Se Kabupaten",
+      "instansi": "Kegiatan kabupaten",
+      "tahun_mulai": 2023,
+      "tahun_selesai": 2023,
+      "deskripsi": [
+        "Mengoordinasikan kebutuhan konsumsi bagi peserta, panitia, dan narasumber.",
+        "Memastikan distribusi konsumsi berjalan tepat waktu dan sesuai kebutuhan.",
+        "Membantu mengelola pendataan serta kebutuhan logistik konsumsi selama acara."
+      ],
+      "peran": "Sie Konsumsi",
+      "jenis": "Kepanitiaan"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Bytesfest PTIK UNS 2025",
+      "instansi": "PTIK UNS",
+      "tahun_mulai": 2025,
+      "tahun_selesai": 2025,
+      "deskripsi": [
+        "Mengoordinasikan tim publikasi dalam pembuatan media promosi kegiatan.",
+        "Memproduksi konten terkait Bytesfest, termasuk 50 reels dengan capaian hingga 19.600 views dan 299 likes.",
+        "Merancang konsep visual dan strategi publikasi agar informasi kegiatan tersampaikan dengan efektif.",
+        "Memastikan seluruh materi publikasi sesuai dengan identitas dan kebutuhan acara.",
+        "Berkolaborasi dengan divisi lain untuk mendukung penyebaran informasi kegiatan kepada target peserta."
+      ],
+      "peran": "Koordinator Kreatif Publikasi",
+      "jenis": "Kepanitiaan",
+      "ikon": "logo-uns"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Himpunan Mahasiswa Prodi PTIK",
+      "instansi": "PTIK UNS",
+      "tahun_mulai": 2024,
+      "tahun_selesai": 2025,
+      "deskripsi": [
+        "Mengelola akun media sosial organisasi dan memastikan informasi kegiatan tersampaikan secara efektif kepada mahasiswa.",
+        "Mendesain lebih dari 20 media publikasi, seperti poster, feed Instagram, banner, dan konten promosi lainnya.",
+        "Mengedit video dokumentasi dan video promosi untuk mendukung publikasi kegiatan organisasi.",
+        "Berkolaborasi dengan panitia dan divisi lain dalam perencanaan serta pelaksanaan publikasi acara.",
+        "Terlibat sebagai tim media pada berbagai kegiatan dan kepanitiaan yang diselenggarakan oleh himpunan."
+      ],
+      "peran": "Staff Media",
+      "jenis": "Organisasi",
+      "ikon": "logo-uns"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "Rohis SMAN 1 Klaten",
+      "instansi": "SMAN 1 Klaten",
+      "tahun_mulai": 2022,
+      "tahun_selesai": 2023,
+      "deskripsi": [
+        "Mengoordinasikan program pembinaan dan pengembangan anggota organisasi.",
+        "Menyusun serta mengawasi pelaksanaan kegiatan keagamaan dan pembinaan rutin.",
+        "Membimbing anggota dalam meningkatkan partisipasi dan kedisiplinan organisasi.",
+        "Berkolaborasi dengan pengurus lain untuk memastikan program kerja berjalan dengan baik."
+      ],
+      "peran": "Ketua Divisi Pembinaan",
+      "jenis": "Organisasi"
+    },
+    {
+      "kategori": "Pengalaman",
+      "judul": "PMR SMAN 1 Klaten",
+      "instansi": "SMAN 1 Klaten",
+      "tahun_mulai": 2022,
+      "tahun_selesai": 2023,
+      "deskripsi": [
+        "Mendesain media publikasi untuk mendukung kegiatan dan program PMR.",
+        "Mendokumentasikan kegiatan dalam bentuk foto dan video.",
+        "Membantu mengelola publikasi informasi melalui media sosial organisasi.",
+        "Berkolaborasi dengan panitia dalam kebutuhan publikasi dan dokumentasi berbagai kegiatan."
+      ],
+      "peran": "Staff Media",
+      "jenis": "Organisasi"
+    }
+  ],
+  "keahlian": [
+    {
+      "nama": "Figma",
+      "skor": 85,
+      "jenis": "Hard skill",
+      "ikon": "figma"
+    },
+    {
+      "nama": "CapCut",
+      "skor": 85,
+      "jenis": "Hard skill",
+      "ikon": "capcut"
+    },
+    {
+      "nama": "Canva",
+      "skor": 90,
+      "jenis": "Hard skill",
+      "ikon": "canva"
+    },
+    {
+      "nama": "Microsoft Office",
+      "skor": 80,
+      "jenis": "Hard skill",
+      "ikon": "office"
+    },
+    {
+      "nama": "Google Workspace",
+      "skor": 80,
+      "jenis": "Hard skill",
+      "ikon": "google"
+    },
+    {
+      "nama": "Python",
+      "skor": 65,
+      "jenis": "Hard skill",
+      "ikon": "python"
+    },
+    {
+      "nama": "Visual Studio Code",
+      "skor": 75,
+      "jenis": "Hard skill",
+      "ikon": "vscode"
+    },
+    {
+      "nama": "Teamwork",
+      "skor": 85,
+      "jenis": "Soft skill",
+      "ikon": "users"
+    },
+    {
+      "nama": "Communication",
+      "skor": 85,
+      "jenis": "Soft skill",
+      "ikon": "chat"
+    },
+    {
+      "nama": "Problem Solving",
+      "skor": 80,
+      "jenis": "Soft skill",
+      "ikon": "puzzle"
+    },
+    {
+      "nama": "Time Management",
+      "skor": 80,
+      "jenis": "Soft skill",
+      "ikon": "clock"
+    },
+    {
+      "nama": "Adaptability",
+      "skor": 85,
+      "jenis": "Soft skill",
+      "ikon": "adapt"
+    },
+    {
+      "nama": "Creative Thinking",
+      "skor": 90,
+      "jenis": "Soft skill",
+      "ikon": "bulb"
+    }
+  ],
+  "prestasi": [
+    {
+      "judul": "Winner of Best Solution GDGOC TUP",
+      "tahun": 2026,
+      "keterangan": "Provinsi • Tim",
+      "ikon": "gdg"
+    }
+  ],
+  "sertifikasi": [
+    {
+      "judul": "Intro to Software Engineering",
+      "instansi": "RevoU Coding Camp",
+      "tahun": 2026,
+      "ikon": "revou"
+    },
+    {
+      "judul": "Skill Camp #1: Think, Design, Build: UI/UX Fundamentals for Real Projects",
+      "instansi": "Google Developer Groups on Campus Telkom University Purwokerto",
+      "tahun": 2026,
+      "ikon": "gdg"
+    },
+    {
+      "judul": "Skill Camp #2: In-Depth Design Execution, From Concept to Realization",
+      "instansi": "Google Developer Groups on Campus Telkom University Purwokerto",
+      "tahun": 2026,
+      "ikon": "gdg"
+    },
+    {
+      "judul": "Skill Camp #3: Design Decisions Under Pressure, When There Is No Perfect UX",
+      "instansi": "Google Developer Groups on Campus Telkom University Purwokerto",
+      "tahun": 2026,
+      "ikon": "gdg"
+    }
+  ],
+  "catatan_skor": "Tingkat penguasaan keahlian berdasarkan penilaian diri."
+}

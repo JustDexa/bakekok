@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/studio.svg">
+  <title>CV & Portofolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a href="#profil" class="brand"><b id="brand"></b></a>
+  <div class="menu"><a href="#karya">Proyek</a><a href="#rekam">Riwayat</a><a href="#skill">Keahlian</a><a href="#pelatihan">Pelatihan</a></div>
+  <div class="actions"><button id="theme" aria-label="Mode gelap">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20.5 14.2A9 9 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+    </svg>
+  </button>
+  <button id="print"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg>Cetak CV</button></div>
+</nav></header>
+<main class="wrap">
+  <p id="error" role="alert"></p>
+  <section id="profil"><div id="bio"></div><div id="portrait"></div></section>
+  <section id="karya"><h2>Proyek pilihan</h2><div class="grid" id="projects"></div></section>
+  <section id="rekam"><h2>Riwayat &amp; pengalaman</h2>
+    <div class="tools"><div id="filters" role="group" aria-label="Filter riwayat"></div>
+    <label class="lookup"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Cari riwayat" placeholder="Cari riwayat…"></label></div>
+    <p id="count" role="status"></p><div id="riwayat"></div>
+  </section>
+  <section id="skill"><h2>Keahlian</h2><p id="note"></p><div id="keahlian"></div></section>
+  <section id="pelatihan"><h2>Prestasi &amp; pelatihan</h2><div id="sertifikasi"></div></section>
+</main>
+<footer class="wrap" id="footer"></footer>
+<dialog aria-labelledby="caption"><form method="dialog"><strong id="caption"></strong><button aria-label="Tutup">×</button></form><div id="preview"></div></dialog>
+</body>
+</html>

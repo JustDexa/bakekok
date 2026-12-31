@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path stroke="#779587" opacity=".32" fill="none" d="M24 0H0V24"/></pattern>
+<path id="star" d="M0-28Q3-3 27 0Q3 3 0 28Q-3 3-27 0Q-3-3 0-28Z"/>
+</defs>
+<rect x="35" y="22" width="456" height="338" rx="86" fill="url(#grid)"/>
+<g stroke="#183a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-6 265 190)">
+<rect x="95" y="77" width="342" height="238" rx="17" fill="#193b33"/>
+<rect x="88" y="68" width="342" height="238" rx="17" fill="#fffdf5"/>
+<path d="M88 105h342M148 105v201" fill="none"/>
+<g fill="#ffbe79"><circle cx="108" cy="87" r="5"/><circle cx="125" cy="87" r="5" fill="#ffdb68"/><circle cx="142" cy="87" r="5" fill="#86cbaa"/></g>
+<path d="M353 87h55M106 131h22m-22 12h14m-14 12h19" />
+<rect x="104" y="177" width="28" height="28" rx="6" fill="#bfaff2"/>
+<circle cx="118" cy="230" r="13" fill="#ffc875"/>
+<rect x="175" y="129" width="225" height="152" fill="#c3e7ce"/>
+<circle cx="343" cy="173" r="25" fill="#ffdd65"/>
+<path d="M175 239l78-76 111 118H175Z" fill="#298461"/>
+<path d="M251 281l89-82 60 49v33Z" fill="#f6b692"/>
+<g fill="white" stroke="#684ab1"><path fill="none" d="M175 129h225v152H175Z"/><path d="M170 124h10v10h-10zM395 124h10v10h-10zM170 276h10v10h-10zM395 276h10v10h-10z"/></g>
+</g>
+<g transform="translate(343 244) rotate(-7)"><path d="M0 0l24 81 14-29 32 32 13-13-32-32 31-12Z" fill="#ffdc64"/></g>
+<g transform="translate(45 212) rotate(11)"><rect x="5" y="6" width="90" height="90" rx="20" fill="#193b33"/><rect width="90" height="90" rx="20" fill="#c8b6ff"/>
+<path d="M22 68l8-30 30-12-12 31Z" fill="#fffdf5"/><path d="M22 68l16-16"/><circle cx="41" cy="49" r="5" fill="#ffcb6b"/><path d="M53 20l14 14" stroke-width="8"/></g>
+<use href="#star" x="429" y="52" fill="#ffdb68"/><use href="#star" transform="translate(52 147) scale(.64)" fill="#ffaf8c"/><use href="#star" transform="translate(462 218) scale(.6)" fill="#b7a6ef"/>
+<path d="M142 56q-9-22-24-31m39 25 2-22m-31 44-25-10" fill="none"/>
+</g></svg>
