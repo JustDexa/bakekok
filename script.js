@@ -11,6 +11,28 @@ function link(text, href) {
   a.href = href;
   return a;
 }
+function symbol(name) {
+  const paths = {
+    external: 'M5 15 15 5M5 5h10v10',
+    up: 'M10 17V3M4 9l6-6 6 6',
+    expand: 'M4 10h12M10 4v12',
+    chevron: 'm7 4 6 6-6 6'
+  };
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 20 20');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'symbol ' + name);
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', paths[name]);
+  svg.append(path);
+  return svg;
+}
+function arrowLink(text, href, direction = 'external') {
+  const a = link(text, href);
+  a.append(symbol(direction));
+  return a;
+}
 function image(src, alt = '') {
   const img = el('img');
   img.src = src;
@@ -77,14 +99,14 @@ function profile(p) {
   document.title = p.nama + ' — CV & Portofolio';
   $('brand').textContent = p.nama.split(' ')[0] + '.';
   const contacts = el('div', null, 'links');
-  contacts.append(link(p.email, 'mailto:' + p.email), link('GitHub ↗', 'https://github.com/' + p.github));
+  contacts.append(link(p.email, 'mailto:' + p.email), arrowLink('GitHub', 'https://github.com/' + p.github));
   const name = el('h1',p.nama);
   $('bio').append(el('div', p.tagline, 'label'), name,
     el('div', p.nim + '   /   ' + p.lokasi, 'meta'), el('p', p.tentang), contacts);
-  $('footer').append(el('b',p.nama),link('Kembali ke atas ↑','#profil'));
+  $('footer').append(el('b',p.nama),arrowLink('Kembali ke atas','#profil','up'));
 }
 function projectLink(r) {
-  const a = link(r.label_url + ' ↗', r.url);
+  const a = arrowLink(r.label_url, r.url);
   a.className = 'project-link';
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
@@ -109,6 +131,13 @@ function gallery(r) {
   const info = el('small', r.catatan_galeri);
   function choose(i) {
     const view = r.galeri[i];
+    if (photo.isConnected && photo.getAttribute('src') !== view.src) {
+      photo.onload = () => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate) {
+          photo.animate([{opacity:0.35}, {opacity:1}], {duration:220, easing:'ease-out'});
+        }
+      };
+    }
     photo.src = view.src;
     photo.alt = r.nama_pendek + ' — ' + view.label;
     [...controls.children].forEach((btn, j) => btn.setAttribute('aria-pressed', i === j));
@@ -125,7 +154,7 @@ function gallery(r) {
 function project(r) {
   const card = el('button', null, 'project');
   const title = el('strong',r.nama_pendek);
-  title.append(el('span','＋'));
+  title.append(symbol('expand'));
   card.append(image(r.gambar, 'Pratinjau ' + r.nama_pendek),title, el('small',r.peran + ' · ' + r.instansi));
   if (r.galeri?.length) card.append(el('span', r.galeri.length + ' tampilan', 'badge'));
   card.onclick = () => {
@@ -148,7 +177,9 @@ function historyList(rows) {
     info.append(el('small',label,'label'),el('h3',r.judul),el('div',r.instansi,'meta'));
     if (r.deskripsi.length || r.teknologi) {
       const detail = el('details');
-      detail.append(el('summary','Lihat rincian'),description(r));
+      const summary = el('summary','Lihat rincian');
+      summary.prepend(symbol('chevron'));
+      detail.append(summary,description(r));
       info.append(detail);
     }
     item.append(r.gambar ? image(r.gambar,'') : icon(r.ikon || (r.kategori === 'Pendidikan' ? 'school' : 'event')),
@@ -192,6 +223,18 @@ function skills(data) {
     $('keahlian').append(group);
   }
 }
+// Amati sekali saja. Konten tetap terlihat bila animasi tidak tersedia.
+function revealSections() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('arrived');
+      observer.unobserve(target);
+    }
+  });
+  document.querySelectorAll('section h2, .tile, .entry, .skill').forEach(node => observer.observe(node));
+}
 function render(data) {
   profile(data.profil);
   data.riwayat.filter(r=>r.gambar).forEach(project);
@@ -204,6 +247,7 @@ function render(data) {
     row.append(icon(s.ikon),body,el('small',s.tahun,'date'));
     $('sertifikasi').append(row);
   }
+  revealSections();
 }
 let closed = [];
 window.addEventListener('beforeprint', () => {
