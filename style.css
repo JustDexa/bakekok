@@ -194,3 +194,17 @@ footer {border-top:1px solid var(--line);padding:28px 0}
   #filters {border-bottom:1px solid var(--line)}
   #search {font-size:16px}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: reveal-theme 620ms cubic-bezier(.4,0,.2,1) both;
+  }
+}
+@keyframes reveal-theme {
+  from {clip-path: circle(0 at var(--origin))}
+  to {clip-path: circle(var(--radius) at var(--origin))}
+}
